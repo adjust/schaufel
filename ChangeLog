@@ -1,3 +1,11 @@
+schaufel (0.12.4) unstable; urgency=medium
+
+  * src/postgres.c: pass user, dbname and format on to every host of a
+    host list, not only the first one; the other masters and their
+    replicas connected as postgres regardless of -U
+
+ -- Ops <ops@adjust.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
 schaufel (0.12.3) unstable; urgency=low
 
   * src/postgres.c: support connecting via unix socket by giving -H's
