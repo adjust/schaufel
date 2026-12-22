@@ -396,6 +396,7 @@ postgres_validate(config_setting_t *config)
 {
     config_setting_t *parent = NULL, *instance = NULL, *setting = NULL;
     const char *hosts = NULL, *replicas = NULL, *topic = NULL;
+    const char *inherited[] = { "user", "dbname", "format" };
 
     Array master = NULL,replica = NULL;
 
@@ -469,6 +470,18 @@ postgres_validate(config_setting_t *config)
         if(r && (array_get(replica,i) != NULL)) {
             setting = config_setting_add(instance, "replica", CONFIG_TYPE_STRING);
             config_setting_set_string(setting, array_get(replica, i));
+        }
+
+        // settings given once (cli or config) apply to every host,
+        // otherwise postgres_defaults falls back to e.g. user postgres
+        for (size_t j = 0; j < sizeof(inherited) / sizeof(*inherited); ++j)
+        {
+            const char *value = NULL;
+            if(config_setting_lookup_string(config, inherited[j], &value)
+                == CONFIG_TRUE) {
+                setting = config_setting_add(instance, inherited[j], CONFIG_TYPE_STRING);
+                config_setting_set_string(setting, value);
+            }
         }
     }
 
