@@ -33,7 +33,7 @@ void config_set_default_string(config_setting_t *parent, const char *path,
    const char *value);
 
 /* Macros to abstract config parsing
- * Check for existance of a config item */
+ * Check for existence of a config item */
 bool conf_lookup_is_string(config_setting_t *conf, const char *path, const char **res,
     const char *file, size_t line, const char *err);
 bool conf_lookup_is_int(config_setting_t *conf, const char *path, int *res,

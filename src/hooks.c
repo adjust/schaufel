@@ -114,7 +114,7 @@ bool hooks_validate(config_setting_t *conf)
     {
         Hptr hookptr = NULL;
         hook = config_setting_get_elem(conf, i);
-        /* if the list elemnt is undefined, we have walked into
+        /* if the list element is undefined, we have walked into
          * a libconfig bug. */
         if(hook == NULL)
             abort();

@@ -25,7 +25,7 @@ typedef void (*htable_before_node_free_func) (HTableNode* node, void *arg);
 typedef struct {
     HTableNode** items; /* table items */
     size_t nitems;      /* how many items are stored in hash table */
-    uint32_t mask;      /* mask, aplied to hash function */
+    uint32_t mask;      /* mask, applied to hash function */
     size_t size;        /* current hash table size */
 
     /* user-specified arguments */

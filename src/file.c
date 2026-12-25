@@ -101,7 +101,7 @@ file_consumer_consume(Consumer c, Message msg)
     if ((read = getline(&line, &bufsize, ((Meta) c->meta)->fp)) == -1)
     {
         /* if a line buffer was allocated, it needs freeing.
-         * If it was not allocated, it is NULL and therefore save
+         * If it was not allocated, it is NULL and therefore safe
          * to free */
         free(line);
 

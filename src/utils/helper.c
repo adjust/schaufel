@@ -155,7 +155,7 @@ sanitize_utf8(char *buf, size_t len)
 
 bool get_state(const volatile atomic_bool *state)
 {
-    #ifdef __clang__ // accomodate clangs opinionated stance on the spec
+    #ifdef __clang__ // accommodate clang's opinionated stance on the spec
     return atomic_load((volatile atomic_bool *) state);
     #else
     return atomic_load(state);
